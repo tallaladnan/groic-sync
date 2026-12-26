@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groic Sync Player</title>
+    <meta name="description"
+        content="A real-time synchronized music player allowing friends to listen to music together across the world.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <!-- Login / Join Room View -->
+        <div id="join-view" class="glass-panel active">
+            <div class="logo">
+                <i class="fa-solid fa-headphones-simple"></i>
+                <h1>Groic Sync</h1>
+            </div>
+            <p>Listen together, wherever you are.</p>
+            <div class="input-group">
+                <input type="text" id="room-id" placeholder="Enter Room ID" autocomplete="off">
+                <button id="join-btn">Join / Create</button>
+            </div>
+        </div>
+
+        <!-- Main Player View -->
+        <div id="player-view" class="glass-panel">
+            <div class="header">
+                <h2>Room: <span id="current-room" class="highlight"></span></h2>
+                <button id="leave-btn" class="icon-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search for a song...">
+                    <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <div class="loader" id="search-loader" style="display:none;"></div>
+                <div id="search-results" class="results-container"></div>
+            </div>
+
+            <div class="player-section">
+                <!-- Hidden YT Player -->
+                <div id="ytplayer-container"
+                    style="opacity: 0.01; position: absolute; top: -50px; left: 0; pointer-events: none; width: 10px; height: 10px;">
+                    <div id="ytplayer"></div>
+                </div>
+
+                <div class="custom-player">
+                    <div class="thumbnail-wrapper">
+                        <img id="current-thumbnail"
+                            src="https://images.unsplash.com/photo-1614149162883-504ce4d13909?q=80&w=600&auto=format&fit=crop"
+                            alt="Album Art">
+                    </div>
+                    <div class="track-info">
+                        <h3 id="current-title">Not Playing</h3>
+                        <p id="current-channel">Select a song to start</p>
+                    </div>
+
+                    <div class="progress-container" id="video-progress-container">
+                        <span id="time-current">0:00</span>
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-filled" id="progress-filled"></div>
+                        </div>
+                        <span id="time-total">0:00</span>
+                    </div>
+
+                    <div class="controls">
+                        <button id="play-pause-btn" class="main-ctrl icon-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+    <!-- YT Iframe API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+
+</html>
